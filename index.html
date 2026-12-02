@@ -93,6 +93,7 @@ button:disabled {
 
 <script>
 const bidNotes = [
+  // --- Livello 1 ---
   // 1♣
   "Apertura 1f\n\nho 12-20h (non 15-17h bilanciata)\n\nBilanciata (12-14h o 18-20h):\n  nessun 5+p, nessun 5+c, nessun 4+q\n\nSbilanciata:\n  f è il seme più lungo\n  oppure 3 semi quarti con q singola\n\nAttenzione: può valere anche solo 2f",
   // 1♦
@@ -103,6 +104,50 @@ const bidNotes = [
   "Apertura 1p\n\nho 12-20h (non 15-17h bilanciata)\nho 5+p",
   // 1NT
   "Apertura 1s\n\nho 15-17h, bilanciata",
+
+  // --- Livello 2 ---
+  // 2♣
+  "Apertura 2f\n\nho 21+h, sbilanciata\n6+f (o 5f con un altro colore 4+)\n\nAmbigua fino al giro dopo:\n  replica 2s → bilanciata forte (24+h)\n  altro colore → conferma le fiori\n\nIl rispondente non può passare",
+  // 2♦
+  "Apertura 2q\n\nho 21+h, sbilanciata\n6+q (o 5q con un altro colore 4+)\n\nIl rispondente non può passare",
+  // 2♥
+  "Apertura 2c\n\nho 21+h, sbilanciata\n6+c (o 5c con un altro colore 4+)\n\nIl rispondente non può passare",
+  // 2♠
+  "Apertura 2p\n\nho 21+h, sbilanciata\n6+p (o 5p con un altro colore 4+)\n\nIl rispondente non può passare",
+  // 2NT
+  "Apertura 2s\n\nho 21-23h, bilanciata",
+
+  // --- Livello 3 (barrage) ---
+  // 3♣
+  "Apertura 3f (barrage)\n\nho 7+f, 2 onori (o un onore + J10)\npoco altro a lato\n\nda solo faccio 3 prese in meno di quelle dichiarate\nil rispondente decide - non riaprirò",
+  // 3♦
+  "Apertura 3q (barrage)\n\nho 7+q, 2 onori (o un onore + J10)\npoco altro a lato\n\nda solo faccio 3 prese in meno di quelle dichiarate\nil rispondente decide - non riaprirò",
+  // 3♥
+  "Apertura 3c (barrage)\n\nho 7+c, 2 onori (o un onore + J10)\npoco altro a lato\n\nda solo faccio 3 prese in meno di quelle dichiarate\nil rispondente decide - non riaprirò",
+  // 3♠
+  "Apertura 3p (barrage)\n\nho 7+p, 2 onori (o un onore + J10)\npoco altro a lato\n\nda solo faccio 3 prese in meno di quelle dichiarate\nil rispondente decide - non riaprirò",
+  // 3NT
+  "",
+
+  // --- Livello 4 (barrage) ---
+  // 4♣
+  "Apertura 4f (barrage)\n\nho 7+f, 2 onori (o un onore + J10)\npoco altro a lato\n\nda solo faccio 3 prese in meno di quelle dichiarate\nil rispondente decide - non riaprirò",
+  // 4♦
+  "Apertura 4q (barrage)\n\nho 7+q, 2 onori (o un onore + J10)\npoco altro a lato\n\nda solo faccio 3 prese in meno di quelle dichiarate\nil rispondente decide - non riaprirò",
+  // 4♥
+  "Apertura 4c (barrage)\n\nho 7+c, 2 onori (o un onore + J10)\npoco altro a lato\n\nda solo faccio 3 prese in meno di quelle dichiarate\nil rispondente decide - non riaprirò",
+  // 4♠
+  "Apertura 4p (barrage)\n\nho 7+p, 2 onori (o un onore + J10)\npoco altro a lato\n\nda solo faccio 3 prese in meno di quelle dichiarate\nil rispondente decide - non riaprirò",
+  // 4NT
+  "",
+
+  // --- Livello 5 (barrage estremo, rarissimo) ---
+  // 5♣
+  "Apertura 5f (barrage estremo)\n\nho 7+f, 2 onori (o un onore + J10)\napertura rarissima\n\nda solo faccio 3 prese in meno di quelle dichiarate\nil rispondente decide - non riaprirò",
+  // 5♦
+  "Apertura 5q (barrage estremo)\n\nho 7+q, 2 onori (o un onore + J10)\napertura rarissima\n\nda solo faccio 3 prese in meno di quelle dichiarate\nil rispondente decide - non riaprirò",
+  // 5♥, 5♠, 5NT, livelli 6-7: nessuna nota
+  "", "", "", "", "", "", "", "", "", "", "", "",
 ];
 
 const suits = [
@@ -154,8 +199,9 @@ function render() {
 function selectBid(index) {
   selected = index;
   document.getElementById("selected").textContent = "Offerta " + bids[index].label;
+  const isOpening = history.length === 0;
   document.getElementById("noteText").textContent =
-    bidNotes[index] || "Nessuna nota per questa offerta.";
+    isOpening ? (bidNotes[index] || "Nessuna nota per questa offerta.") : "";
   document.getElementById("notes").style.display = "block";
   document.getElementById("grid").style.display = "none";
 }
