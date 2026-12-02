@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#17251f">
+<title>Asta Bridge</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #17251f;
+  color: white;
+  margin: 0;
+  padding: 18px;
+}
+h1 { text-align: center; }
+#current {
+  text-align: center;
+  margin: 20px 0;
+  font-size: 19px;
+  line-height: 1.6;
+}
+#current .black { color: #e8e8e8; }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+}
+button {
+  border: none;
+  border-radius: 9px;
+  padding: 15px 2px;
+  font-size: 19px;
+  font-weight: bold;
+  background: #e8e8e8;
+  color: #222;
+}
+button:disabled {
+  opacity: 0.18;
+}
+.red { color: #d62828; }
+.black { color: #222; }
+#notes {
+  display: none;
+  background: #293d33;
+  padding: 18px;
+  border-radius: 12px;
+  margin-top: 20px;
+}
+#notes h2 { text-align: center; }
+#noteText {
+  min-height: 100px;
+  white-space: pre-wrap;
+  color: #ddd;
+}
+.actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 15px;
+}
+.actions button { flex: 1; }
+.confirm { background: #4caf50; color: white; }
+.back { background: #777; color: white; }
+.reset {
+  display: block;
+  margin: 25px auto;
+  background: #9b4545;
+  color: white;
+  font-size: 15px;
+}
+</style>
+</head>
+<body>
+
+<h1>Asta Bridge</h1>
+
+<div id="current">Nessuna offerta effettuata</div>
+
+<div class="grid" id="grid"></div>
+
+<div id="notes">
+  <h2 id="selected"></h2>
+  <div id="noteText"></div>
+  <div class="actions">
+    <button class="back" onclick="cancel()">Indietro</button>
+    <button class="confirm" onclick="confirmBid()">Conferma</button>
+  </div>
+</div>
+
+<button class="reset" onclick="resetAuction()">Azzera asta</button>
+
+<script>
+const bidNotes = [
+  // 1♣
+  "Apertura 1f\n\nho 12-20h (non 15-17h bilanciata)\n\nBilanciata (12-14h o 18-20h):\n  nessun 5+p, nessun 5+c, nessun 4+q\n\nSbilanciata:\n  f è il seme più lungo\n  oppure 3 semi quarti con q singola\n\nAttenzione: può valere anche solo 2f",
+  // 1♦
+  "Apertura 1q\n\nho 12-20h (non 15-17h bilanciata)\nho 4+q, nessun 5+c né 5+p",
+  // 1♥
+  "Apertura 1c\n\nho 12-20h (non 15-17h bilanciata)\nho 5+c, nessun 5+p\n(con 5+c e 5+p si apre 1p - seme più alto di rango)",
+  // 1♠
+  "Apertura 1p\n\nho 12-20h (non 15-17h bilanciata)\nho 5+p",
+  // 1NT
+  "Apertura 1s\n\nho 15-17h, bilanciata",
+];
+
+const suits = [
+  {name:"♣", color:"black"},
+  {name:"♦", color:"red"},
+  {name:"♥", color:"red"},
+  {name:"♠", color:"black"},
+  {name:"NT", color:"black"}
+];
+
+const bids = [];
+for (let level = 1; level <= 7; level++) {
+  for (const suit of suits) {
+    bids.push({ label: level + suit.name, color: suit.color });
+  }
+}
+
+let history = JSON.parse(localStorage.getItem("bidHistory") ?? "[]");
+let selected = null;
+
+function getHighest() {
+  return history.length > 0 ? history[history.length - 1] : -1;
+}
+
+function render() {
+  const highest = getHighest();
+  const grid = document.getElementById("grid");
+  grid.innerHTML = "";
+
+  bids.forEach((bid, index) => {
+    const button = document.createElement("button");
+    button.textContent = bid.label;
+    button.className = bid.color;
+    button.disabled = index <= highest;
+    button.onclick = () => selectBid(index);
+    grid.appendChild(button);
+  });
+
+  const current = document.getElementById("current");
+  if (history.length === 0) {
+    current.innerHTML = "Nessuna offerta effettuata";
+  } else {
+    current.innerHTML = history.map(i =>
+      `<span class="${bids[i].color}">${bids[i].label}</span>`
+    ).join(" &rarr; ");
+  }
+}
+
+function selectBid(index) {
+  selected = index;
+  document.getElementById("selected").textContent = "Offerta " + bids[index].label;
+  document.getElementById("noteText").textContent =
+    bidNotes[index] || "Nessuna nota per questa offerta.";
+  document.getElementById("notes").style.display = "block";
+  document.getElementById("grid").style.display = "none";
+}
+
+function cancel() {
+  selected = null;
+  document.getElementById("notes").style.display = "none";
+  document.getElementById("grid").style.display = "grid";
+}
+
+function confirmBid() {
+  history.push(selected);
+  localStorage.setItem("bidHistory", JSON.stringify(history));
+  cancel();
+  render();
+}
+
+function resetAuction() {
+  if (!confirm("Vuoi azzerare tutta l'asta?")) return;
+  history = [];
+  localStorage.removeItem("bidHistory");
+  cancel();
+  render();
+}
+
+render();
+</script>
+
+</body>
+</html>
