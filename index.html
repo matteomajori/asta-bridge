@@ -55,9 +55,23 @@ button:disabled {
 }
 #notes h2 { text-align: center; }
 #noteText {
-  min-height: 100px;
+  min-height: 60px;
   white-space: pre-wrap;
   color: #ddd;
+}
+.history-note {
+  border-top: 1px solid #3d5a47;
+  margin-top: 14px;
+  padding-top: 12px;
+  white-space: pre-wrap;
+  color: #999;
+  font-size: 15px;
+}
+.history-note-label {
+  color: #bbb;
+  font-weight: bold;
+  display: block;
+  margin-bottom: 4px;
 }
 .actions {
   display: flex;
@@ -110,6 +124,7 @@ button:disabled {
 <div id="notes">
   <h2 id="selected"></h2>
   <div id="noteText"></div>
+  <div id="historyNotes"></div>
   <div class="actions">
     <button class="back" onclick="cancel()">Indietro</button>
     <button class="confirm" onclick="confirmBid()">Conferma</button>
@@ -121,9 +136,9 @@ button:disabled {
 const bidNotes = [
   // --- Livello 1 ---
   "Apertura 1♣\n\nBilanciata (12-14h o 18-20h):\n  4-♠, 4-♥, 3-♦\n  e 3+♣ oppure 4♠-4♥-3♦-2♣\n\nSbilanciata (12-20h):\n  ♣ è il seme più lungo\n  oppure 3 semi quarti con ♦ singola",
-  "Apertura 1♦\n\nho 12-20h (non 15-17h bilanciata)\nho 4+♦, nessun 5+♥ né 5+♠",
-  "Apertura 1♥\n\nho 12-20h (non 15-17h bilanciata)\nho 5+♥, nessun 5+♠\n(con 5+♥ e 5+♠ si apre 1♠ - seme più alto di rango)",
-  "Apertura 1♠\n\nho 12-20h (non 15-17h bilanciata)\nho 5+♠, 4-♥",
+  "Apertura 1♦\n\nho 12-20h (non 15-17h bilanciata)\nho 4+♦, 4-♥, 4-♠",
+  "Apertura 1♥\n\nho 12-20h (non 15-17h bilanciata)\nho 5+♥, 4-♠",
+  "Apertura 1♠\n\nho 12-20h (non 15-17h bilanciata)\nho 5+♠, 5-♥",
   "Apertura 1NT\n\nho 15-17h, bilanciata",
 
   // --- Livello 2 ---
@@ -246,6 +261,22 @@ function render() {
   }
 }
 
+function getNoteAtPosition(pos) {
+  const bidIndex = history[pos];
+  if (bidIndex === PASS) {
+    const realPrev = history.slice(0, pos).filter(i => i !== PASS);
+    const opening = realPrev.length > 0 ? realPrev[0] : -1;
+    return passNotes[opening] || passNotes[-1] || "";
+  }
+  const realPrev = history.slice(0, pos).filter(i => i !== PASS);
+  if (realPrev.length === 0) return bidNotes[bidIndex] || "";
+  if (realPrev.length === 1) {
+    const notes = responseNotes[realPrev[0]];
+    return (notes && notes[bidIndex]) || "";
+  }
+  return "";
+}
+
 function getNote(bidIndex) {
   if (bidIndex === PASS) {
     const realBids = history.filter(i => i !== PASS);
@@ -268,6 +299,19 @@ function selectBid(index) {
   const label = index === PASS ? "Passo" : "Offerta " + bids[index].label;
   document.getElementById("selected").textContent = label;
   document.getElementById("noteText").textContent = getNote(index);
+
+  const historyEl = document.getElementById("historyNotes");
+  historyEl.innerHTML = "";
+  for (let i = history.length - 1; i >= 0; i--) {
+    const note = getNoteAtPosition(i);
+    if (!note) continue;
+    const bidLabel = history[i] === PASS ? "Passo" : bids[history[i]].label;
+    const div = document.createElement("div");
+    div.className = "history-note";
+    div.innerHTML = `<span class="history-note-label">${bidLabel}</span>${note}`;
+    historyEl.appendChild(div);
+  }
+
   document.getElementById("notes").style.display = "block";
   document.getElementById("grid").style.display = "none";
   document.getElementById("bottomRow").style.display = "none";
