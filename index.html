@@ -68,19 +68,20 @@ button:disabled {
 .confirm { background: #4caf50; color: white; }
 .back { background: #777; color: white; }
 .bottom-row {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
   gap: 8px;
-  margin-top: 12px;
+  margin-top: 8px;
 }
 .pass {
-  flex: 4;
+  grid-column: span 4;
   background: #555;
   color: white;
   font-size: 17px;
   letter-spacing: 1px;
 }
 .small-reset {
-  flex: 1;
+  grid-column: span 1;
   font-size: 11px;
   line-height: 1.3;
 }
