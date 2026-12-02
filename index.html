@@ -79,12 +79,17 @@ button:disabled {
   font-size: 17px;
   letter-spacing: 1px;
 }
-.reset {
+.small-reset {
   flex: 1;
-  background: #9b4545;
-  color: white;
   font-size: 11px;
   line-height: 1.3;
+}
+.reset {
+  display: block;
+  margin: 20px auto 0;
+  background: #9b4545;
+  color: white;
+  font-size: 15px;
 }
 </style>
 </head>
@@ -95,9 +100,9 @@ button:disabled {
 <div id="current">Nessuna offerta effettuata</div>
 
 <div class="grid" id="grid"></div>
-<div class="bottom-row">
+<div class="bottom-row" id="bottomRow">
   <button id="passBtn" class="pass" onclick="selectBid(PASS)">Passo</button>
-  <button class="reset" onclick="resetAuction()">Azzera asta</button>
+  <button class="reset small-reset" onclick="resetAuction()">Azzera asta</button>
 </div>
 
 <div id="notes">
@@ -108,6 +113,8 @@ button:disabled {
     <button class="confirm" onclick="confirmBid()">Conferma</button>
   </div>
 </div>
+
+<button id="resetStandalone" class="reset" onclick="resetAuction()" style="display:none">Azzera asta</button>
 
 <script>
 const bidNotes = [
@@ -262,14 +269,16 @@ function selectBid(index) {
   document.getElementById("noteText").textContent = getNote(index);
   document.getElementById("notes").style.display = "block";
   document.getElementById("grid").style.display = "none";
-  document.getElementById("passBtn").style.display = "none";
+  document.getElementById("bottomRow").style.display = "none";
+  document.getElementById("resetStandalone").style.display = "block";
 }
 
 function cancel() {
   selected = null;
   document.getElementById("notes").style.display = "none";
   document.getElementById("grid").style.display = "grid";
-  document.getElementById("passBtn").style.display = "block";
+  document.getElementById("bottomRow").style.display = "flex";
+  document.getElementById("resetStandalone").style.display = "none";
 }
 
 function confirmBid() {
