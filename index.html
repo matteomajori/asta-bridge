@@ -116,19 +116,18 @@ button:disabled {
   </div>
 </div>
 
-<button id="resetStandalone" class="reset" onclick="resetAuction()" style="display:none">Azzera asta</button>
 
 <script>
 const bidNotes = [
   // --- Livello 1 ---
-  "Apertura 1♣\n\nho 12-20h (non 15-17h bilanciata)\n\nBilanciata (12-14h o 18-20h):\n  nessun 5+♠, nessun 5+♥, nessun 4+♦\n\nSbilanciata:\n  ♣ è il seme più lungo\n  oppure 3 semi quarti con ♦ singola\n\nAttenzione: può valere anche solo 2♣",
+  "Apertura 1♣\n\nBilanciata (12-14h o 18-20h):\n  4-♠, 4-♥, 3-♦\n  e 3+♣ oppure 4♠-4♥-3♦-2♣\n\nSbilanciata (12-20h):\n  ♣ è il seme più lungo\n  oppure 3 semi quarti con ♦ singola",
   "Apertura 1♦\n\nho 12-20h (non 15-17h bilanciata)\nho 4+♦, nessun 5+♥ né 5+♠",
   "Apertura 1♥\n\nho 12-20h (non 15-17h bilanciata)\nho 5+♥, nessun 5+♠\n(con 5+♥ e 5+♠ si apre 1♠ - seme più alto di rango)",
-  "Apertura 1♠\n\nho 12-20h (non 15-17h bilanciata)\nho 5+♠",
+  "Apertura 1♠\n\nho 12-20h (non 15-17h bilanciata)\nho 5+♠, 4-♥",
   "Apertura 1NT\n\nho 15-17h, bilanciata",
 
   // --- Livello 2 ---
-  "Apertura 2♣\n\nho 21+h, sbilanciata\n6+♣ (o 5♣ con un altro colore 4+)\n\nAmbigua fino al giro dopo:\n  replica 2NT → bilanciata forte (24+h)\n  altro colore → conferma le ♣\n\nIl rispondente non può passare",
+  "Apertura 2♣\n\nho 21+h\nambigua: può essere bilanciata fortissima (24+h)\noppure sbilanciata con 6+♣ (o 5♣ + 4 in altro colore)\n\nIl giro dopo chiarisce:\n  replica 2NT → bilanciata (24+h)\n  replica a colore → conferma le ♣\n\nIl rispondente non può passare",
   "Apertura 2♦\n\nho 21+h, sbilanciata\n6+♦ (o 5♦ con un altro colore 4+)\n\nIl rispondente non può passare",
   "Apertura 2♥\n\nho 21+h, sbilanciata\n6+♥ (o 5♥ con un altro colore 4+)\n\nIl rispondente non può passare",
   "Apertura 2♠\n\nho 21+h, sbilanciata\n6+♠ (o 5♠ con un altro colore 4+)\n\nIl rispondente non può passare",
@@ -272,7 +271,6 @@ function selectBid(index) {
   document.getElementById("notes").style.display = "block";
   document.getElementById("grid").style.display = "none";
   document.getElementById("bottomRow").style.display = "none";
-  document.getElementById("resetStandalone").style.display = "block";
 }
 
 function cancel() {
@@ -280,7 +278,6 @@ function cancel() {
   document.getElementById("notes").style.display = "none";
   document.getElementById("grid").style.display = "grid";
   document.getElementById("bottomRow").style.display = "grid";
-  document.getElementById("resetStandalone").style.display = "none";
 }
 
 function confirmBid() {
