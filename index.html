@@ -67,21 +67,24 @@ button:disabled {
 .actions button { flex: 1; }
 .confirm { background: #4caf50; color: white; }
 .back { background: #777; color: white; }
+.bottom-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
 .pass {
-  display: block;
-  width: 100%;
-  margin: 12px 0 0 0;
+  flex: 4;
   background: #555;
   color: white;
   font-size: 17px;
   letter-spacing: 1px;
 }
 .reset {
-  display: block;
-  margin: 25px auto;
+  flex: 1;
   background: #9b4545;
   color: white;
-  font-size: 15px;
+  font-size: 11px;
+  line-height: 1.3;
 }
 </style>
 </head>
@@ -92,7 +95,10 @@ button:disabled {
 <div id="current">Nessuna offerta effettuata</div>
 
 <div class="grid" id="grid"></div>
-<button id="passBtn" class="pass" onclick="selectBid(PASS)">Passo</button>
+<div class="bottom-row">
+  <button id="passBtn" class="pass" onclick="selectBid(PASS)">Passo</button>
+  <button class="reset" onclick="resetAuction()">Azzera asta</button>
+</div>
 
 <div id="notes">
   <h2 id="selected"></h2>
@@ -102,8 +108,6 @@ button:disabled {
     <button class="confirm" onclick="confirmBid()">Conferma</button>
   </div>
 </div>
-
-<button class="reset" onclick="resetAuction()">Azzera asta</button>
 
 <script>
 const bidNotes = [
