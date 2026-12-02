@@ -63,6 +63,15 @@ button:disabled {
 .actions button { flex: 1; }
 .confirm { background: #4caf50; color: white; }
 .back { background: #777; color: white; }
+.pass {
+  display: block;
+  width: 100%;
+  margin: 12px 0 0 0;
+  background: #555;
+  color: white;
+  font-size: 17px;
+  letter-spacing: 1px;
+}
 .reset {
   display: block;
   margin: 25px auto;
@@ -79,6 +88,7 @@ button:disabled {
 <div id="current">Nessuna offerta effettuata</div>
 
 <div class="grid" id="grid"></div>
+<button id="passBtn" class="pass" onclick="selectBid(PASS)">Passo</button>
 
 <div id="notes">
   <h2 id="selected"></h2>
@@ -124,7 +134,7 @@ const bidNotes = [
   // --- Livello 5 (barrage estremo, rarissimo) ---
   "Apertura 5♣ (barrage estremo)\n\nho 7+♣, 2 onori (o un onore + J10)\napertura rarissima\n\nda solo faccio 3 prese in meno di quelle dichiarate\nil rispondente decide - non riaprirò",
   "Apertura 5♦ (barrage estremo)\n\nho 7+♦, 2 onori (o un onore + J10)\napertura rarissima\n\nda solo faccio 3 prese in meno di quelle dichiarate\nil rispondente decide - non riaprirò",
-  "", "", "", "", "", "", "", "", "", "", "", "",
+  "", "", "", "", "", "", "", "", "", "", "", "", "",
 ];
 
 // responseNotes[openingIndex][responseIndex]
@@ -162,6 +172,15 @@ responseNotes[2][14] = "Risposta a 1♥\n\nho 12-15h, bilanciata\nnessun fit nei
 // 4♥ (index 17)
 responseNotes[2][17] = "Risposta a 1♥\n\nho 4+♥ con singolo o chicane\noppure ho 5+♥\nmax 11h (rivalutata con Legge di Rivalutazione)";
 
+const PASS = 35;
+
+// passNotes[openingBidIndex] = nota per il passo come risposta
+// passNotes[-1] = passo come apertura
+const passNotes = {
+  [-1]: "",
+  [2]: "Passo a 1♥\n\nho 0-4h senza asso",
+};
+
 const suits = [
   {name:"♣", color:"black"},
   {name:"♦", color:"red"},
@@ -181,7 +200,8 @@ let history = JSON.parse(localStorage.getItem("bidHistory") ?? "[]");
 let selected = null;
 
 function getHighest() {
-  return history.length > 0 ? history[history.length - 1] : -1;
+  const realBids = history.filter(i => i !== PASS);
+  return realBids.length > 0 ? realBids[realBids.length - 1] : -1;
 }
 
 function render() {
@@ -203,12 +223,19 @@ function render() {
     current.innerHTML = "Nessuna offerta effettuata";
   } else {
     current.innerHTML = history.map(i =>
-      `<span class="${bids[i].color}">${bids[i].label}</span>`
+      i === PASS
+        ? `<span style="color:#aaa">Passo</span>`
+        : `<span class="${bids[i].color}">${bids[i].label}</span>`
     ).join(" &rarr; ");
   }
 }
 
 function getNote(bidIndex) {
+  if (bidIndex === PASS) {
+    const realBids = history.filter(i => i !== PASS);
+    const opening = realBids.length > 0 ? realBids[0] : -1;
+    return passNotes[opening] || passNotes[-1] || "";
+  }
   if (history.length === 0) {
     return bidNotes[bidIndex] || "";
   }
@@ -222,16 +249,19 @@ function getNote(bidIndex) {
 
 function selectBid(index) {
   selected = index;
-  document.getElementById("selected").textContent = "Offerta " + bids[index].label;
+  const label = index === PASS ? "Passo" : "Offerta " + bids[index].label;
+  document.getElementById("selected").textContent = label;
   document.getElementById("noteText").textContent = getNote(index);
   document.getElementById("notes").style.display = "block";
   document.getElementById("grid").style.display = "none";
+  document.getElementById("passBtn").style.display = "none";
 }
 
 function cancel() {
   selected = null;
   document.getElementById("notes").style.display = "none";
   document.getElementById("grid").style.display = "grid";
+  document.getElementById("passBtn").style.display = "block";
 }
 
 function confirmBid() {
