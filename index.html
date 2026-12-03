@@ -54,6 +54,8 @@ button:disabled {
   margin-top: 20px;
 }
 #notes h2 { text-align: center; }
+#notes .red { color: #ff5c5c; }
+#notes .black { color: #f2f2f2; }
 #noteText {
   min-height: 60px;
   white-space: pre-wrap;
@@ -196,6 +198,14 @@ notes["1N-4S"] = "Risposta a 1NT\n\nho 6+♠ (fit sicuro), abbiamo almeno 24h in
 // --- Passi ---
 notes["1H-P"] = "Passo a 1♥\n\nho 0-4h senza asso";
 
+// Colora i semi nel testo: ♥ ♦ rossi, ♠ ♣ chiari (sfondo scuro)
+function suitize(text) {
+  return text
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+    .replace(/[♥♦]/g, m => `<span class="red">${m}</span>`)
+    .replace(/[♠♣]/g, m => `<span class="black">${m}</span>`);
+}
+
 // Nota di default per le sequenze non ancora codificate
 const defaultNote = key => `Sequenza ${key}\n\nnessuna nota ancora inserita`;
 
@@ -266,10 +276,10 @@ function render() {
 function selectBid(index) {
   selected = index;
   const label = index === PASS ? "Passo" : "Offerta " + bids[index].label;
-  document.getElementById("selected").textContent = label;
+  document.getElementById("selected").innerHTML = suitize(label);
   const seq = [...history, index];
-  document.getElementById("noteText").textContent =
-    lookup(seq) || defaultNote(seqKey(seq));
+  document.getElementById("noteText").innerHTML =
+    suitize(lookup(seq) || defaultNote(seqKey(seq)));
 
   // Note delle offerte precedenti, dalla più recente alla prima
   const historyEl = document.getElementById("historyNotes");
@@ -280,7 +290,7 @@ function selectBid(index) {
     const bidLabel = history[i] === PASS ? "Passo" : bids[history[i]].label;
     const div = document.createElement("div");
     div.className = "history-note";
-    div.innerHTML = `<span class="history-note-label">${bidLabel}</span>${note}`;
+    div.innerHTML = `<span class="history-note-label">${suitize(bidLabel)}</span>${suitize(note)}`;
     historyEl.appendChild(div);
   }
 
