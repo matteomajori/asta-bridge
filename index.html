@@ -133,84 +133,75 @@ button:disabled {
 
 
 <script>
-const bidNotes = [
-  // --- Livello 1 ---
-  "Apertura 1♣\n\nBilanciata (12-14h o 18-20h):\n  4-♠, 4-♥, 3-♦\n  e 3+♣ oppure 4♠-4♥-3♦-2♣\n\nSbilanciata (12-20h):\n  ♣ è il seme più lungo\n  oppure 3 semi quarti con ♦ singola",
-  "Apertura 1♦\n\nha 12-20h (non 15-17h bilanciata)\nha 4+♦, 4-♥, 4-♠",
-  "Apertura 1♥\n\nha 12-20h (non 15-17h bilanciata)\nha 5+♥, 4-♠",
-  "Apertura 1♠\n\nha 12-20h (non 15-17h bilanciata)\nha 5+♠, 5-♥",
-  "Apertura 1NT\n\nha 15-17h, bilanciata",
-
-  // --- Livello 2 ---
-  "Apertura 2♣\n\nha 21+h\nambigua: può essere bilanciata fortissima (24+h)\noppure sbilanciata con 6+♣ (o 5♣ + 4 in altro colore)\n\nIl giro dopo chiarisce:\n  replica 2NT → bilanciata (24+h)\n  replica a colore → conferma le ♣\n\nIl rispondente non può passare",
-  "Apertura 2♦\n\nha 21+h, sbilanciata\nha 6+♦ (o 5♦ con un altro colore 4+)\n\nIl rispondente non può passare",
-  "Apertura 2♥\n\nha 21+h, sbilanciata\nha 6+♥ (o 5♥ con un altro colore 4+)\n\nIl rispondente non può passare",
-  "Apertura 2♠\n\nha 21+h, sbilanciata\nha 6+♠ (o 5♠ con un altro colore 4+)\n\nIl rispondente non può passare",
-  "Apertura 2NT\n\nha 21-23h, bilanciata",
-
-  // --- Livello 3 (barrage) ---
-  "Apertura 3♣ (barrage)\n\nha 7+♣, 2 onori (o un onore + J10)\npoco altro a lato\n\nda solo fa 3 prese in meno di quelle dichiarate\nil rispondente decide - non riaprirà",
-  "Apertura 3♦ (barrage)\n\nha 7+♦, 2 onori (o un onore + J10)\npoco altro a lato\n\nda solo fa 3 prese in meno di quelle dichiarate\nil rispondente decide - non riaprirà",
-  "Apertura 3♥ (barrage)\n\nha 7+♥, 2 onori (o un onore + J10)\npoco altro a lato\n\nda solo fa 3 prese in meno di quelle dichiarate\nil rispondente decide - non riaprirà",
-  "Apertura 3♠ (barrage)\n\nha 7+♠, 2 onori (o un onore + J10)\npoco altro a lato\n\nda solo fa 3 prese in meno di quelle dichiarate\nil rispondente decide - non riaprirà",
-  "",
-
-  // --- Livello 4 (barrage) ---
-  "Apertura 4♣ (barrage)\n\nha 7+♣, 2 onori (o un onore + J10)\npoco altro a lato\n\nda solo fa 3 prese in meno di quelle dichiarate\nil rispondente decide - non riaprirà",
-  "Apertura 4♦ (barrage)\n\nha 7+♦, 2 onori (o un onore + J10)\npoco altro a lato\n\nda solo fa 3 prese in meno di quelle dichiarate\nil rispondente decide - non riaprirà",
-  "Apertura 4♥ (barrage)\n\nha 7+♥, 2 onori (o un onore + J10)\npoco altro a lato\n\nda solo fa 3 prese in meno di quelle dichiarate\nil rispondente decide - non riaprirà",
-  "Apertura 4♠ (barrage)\n\nha 7+♠, 2 onori (o un onore + J10)\npoco altro a lato\n\nda solo fa 3 prese in meno di quelle dichiarate\nil rispondente decide - non riaprirà",
-  "",
-
-  // --- Livello 5 (barrage estremo, rarissimo) ---
-  "Apertura 5♣ (barrage estremo)\n\nha 7+♣, 2 onori (o un onore + J10)\napertura rarissima\n\nda solo fa 3 prese in meno di quelle dichiarate\nil rispondente decide - non riaprirà",
-  "Apertura 5♦ (barrage estremo)\n\nha 7+♦, 2 onori (o un onore + J10)\napertura rarissima\n\nda solo fa 3 prese in meno di quelle dichiarate\nil rispondente decide - non riaprirà",
-  "", "", "", "", "", "", "", "", "", "", "", "", "",
-];
-
-// responseNotes[openingIndex][responseIndex]
-const responseNotes = {};
-
-// Risposte a 1♦ (opening index 1)
-responseNotes[1] = Array(35).fill("");
-// 1♥ (index 2)
-responseNotes[1][2]  = "Risposta a 1♦\n\nho 4+♥, 5+h\n1-su-1: forzante";
-// 1♠ (index 3)
-responseNotes[1][3]  = "Risposta a 1♦\n\nho 4+♠, 5+h\n1-su-1: forzante";
-// 1NT (index 4)
-responseNotes[1][4]  = "Risposta a 1♦\n\nho 5-10h\nnessun 4+♥, nessun 4+♠\nnon forzante";
-// 2♣ (index 5)
-responseNotes[1][5]  = "Risposta a 1♦\n\nho 12+h, 4+♣\n2-su-1: Forzante Manche";
-
-// Risposte a 1♥ (opening index 2)
-responseNotes[2] = Array(35).fill("");
-// 1♠ (index 3)
-responseNotes[2][3]  = "Risposta a 1♥\n\nho 4+♠, 5+h\n1-su-1: forzante";
-// 1NT (index 4)
-responseNotes[2][4]  = "Risposta a 1♥\n\nho 5-10h\nnessun fit a ♥ (meno di 3♥), nessun 4+♠";
-// 2♣ (index 5)
-responseNotes[2][5]  = "Risposta a 1♥\n\nho 12+h, 4+♣\n2-su-1: Forzante Manche";
-// 2♦ (index 6)
-responseNotes[2][6]  = "Risposta a 1♥\n\nho 12+h, 4+♦\n2-su-1: Forzante Manche";
-// 2♥ (index 7)
-responseNotes[2][7]  = "Risposta a 1♥\n\nho 5-9h, 3+♥ (fit)\nlimitativa";
-// 2NT (index 9)
-responseNotes[2][9]  = "Risposta a 1♥\n\nho 11h, bilanciata\nnessun fit nei nobili\ninvitante";
-// 3♥ (index 12)
-responseNotes[2][12] = "Risposta a 1♥\n\nho 10-11h, 3+♥ (fit)\ninvitante";
-// 3NT (index 14)
-responseNotes[2][14] = "Risposta a 1♥\n\nho 12-15h, bilanciata\nnessun fit nei nobili";
-// 4♥ (index 17)
-responseNotes[2][17] = "Risposta a 1♥\n\nho 4+♥ con singolo o chicane\noppure ho 5+♥\nmax 11h (rivalutata con Legge di Rivalutazione)";
-
 const PASS = 35;
+const TOKENS = ["C", "D", "H", "S", "N"];
 
-// passNotes[openingBidIndex] = nota per il passo come risposta
-// passNotes[-1] = passo come apertura
-const passNotes = {
-  [-1]: "",
-  [2]: "Passo a 1♥\n\nho 0-4h senza asso",
-};
+// Chiave testuale di una sequenza: "1H", "1H-1S", "1H-P-2H"...
+// Convenzione: livello + seme (C D H S N), P = passo, separati da "-".
+// I passi iniziali (prima della prima offerta) vengono ignorati.
+const notes = {};
+
+const barrage = (n, s, extra = "") =>
+  `Apertura ${n}${s} (barrage${extra})\n\nha 7+${s}, 2 onori (o un onore + J10)\npoco altro a lato\n\nda solo fa 3 prese in meno di quelle dichiarate\nil rispondente decide - non riaprirà`;
+
+// --- Aperture ---
+notes["1C"] = "Apertura 1♣\n\nBilanciata (12-14h o 18-20h):\n  4-♠, 4-♥, 3-♦\n  e 3+♣ oppure 4♠-4♥-3♦-2♣\n\nSbilanciata (12-20h):\n  ♣ è il seme più lungo\n  oppure 3 semi quarti con ♦ singola";
+notes["1D"] = "Apertura 1♦\n\nha 12-20h (non 15-17h bilanciata)\nha 4+♦, 4-♥, 4-♠";
+notes["1H"] = "Apertura 1♥\n\nha 12-20h (non 15-17h bilanciata)\nha 5+♥, 4-♠";
+notes["1S"] = "Apertura 1♠\n\nha 12-20h (non 15-17h bilanciata)\nha 5+♠, 5-♥";
+notes["1N"] = "Apertura 1NT\n\nha 15-17h, bilanciata";
+
+notes["2C"] = "Apertura 2♣\n\nha 21+h\nambigua: può essere bilanciata fortissima (24+h)\noppure sbilanciata con 6+♣ (o 5♣ + 4 in altro colore)\n\nIl giro dopo chiarisce:\n  replica 2NT → bilanciata (24+h)\n  replica a colore → conferma le ♣\n\nIl rispondente non può passare";
+notes["2D"] = "Apertura 2♦\n\nha 21+h, sbilanciata\nha 6+♦ (o 5♦ con un altro colore 4+)\n\nIl rispondente non può passare";
+notes["2H"] = "Apertura 2♥\n\nha 21+h, sbilanciata\nha 6+♥ (o 5♥ con un altro colore 4+)\n\nIl rispondente non può passare";
+notes["2S"] = "Apertura 2♠\n\nha 21+h, sbilanciata\nha 6+♠ (o 5♠ con un altro colore 4+)\n\nIl rispondente non può passare";
+notes["2N"] = "Apertura 2NT\n\nha 21-23h, bilanciata";
+
+// --- Barrage ---
+for (const [t, s] of [["C", "♣"], ["D", "♦"], ["H", "♥"], ["S", "♠"]]) {
+  notes["3" + t] = barrage(3, s);
+  notes["4" + t] = barrage(4, s);
+}
+notes["5C"] = "Apertura 5♣ (barrage estremo)\n\nha 7+♣, 2 onori (o un onore + J10)\napertura rarissima\n\nda solo fa 3 prese in meno di quelle dichiarate\nil rispondente decide - non riaprirà";
+notes["5D"] = "Apertura 5♦ (barrage estremo)\n\nha 7+♦, 2 onori (o un onore + J10)\napertura rarissima\n\nda solo fa 3 prese in meno di quelle dichiarate\nil rispondente decide - non riaprirà";
+
+// --- Risposte a 1♦ ---
+notes["1D-1H"] = "Risposta a 1♦\n\nho 4+♥, 5+h\n1-su-1: forzante";
+notes["1D-1S"] = "Risposta a 1♦\n\nho 4+♠, 5+h\n1-su-1: forzante";
+notes["1D-1N"] = "Risposta a 1♦\n\nho 5-10h\nnessun 4+♥, nessun 4+♠\nnon forzante";
+notes["1D-2C"] = "Risposta a 1♦\n\nho 12+h, 4+♣\n2-su-1: Forzante Manche";
+
+// --- Risposte a 1♥ ---
+notes["1H-1S"] = "Risposta a 1♥\n\nho 4+♠, 5+h\n1-su-1: forzante";
+notes["1H-1N"] = "Risposta a 1♥\n\nho 5-10h\nnessun fit a ♥ (meno di 3♥), nessun 4+♠";
+notes["1H-2C"] = "Risposta a 1♥\n\nho 12+h, 4+♣\n2-su-1: Forzante Manche";
+notes["1H-2D"] = "Risposta a 1♥\n\nho 12+h, 4+♦\n2-su-1: Forzante Manche";
+notes["1H-2H"] = "Risposta a 1♥\n\nho 5-9h, 3+♥ (fit)\nlimitativa";
+notes["1H-2N"] = "Risposta a 1♥\n\nho 11h, bilanciata\nnessun fit nei nobili\ninvitante";
+notes["1H-3H"] = "Risposta a 1♥\n\nho 10-11h, 3+♥ (fit)\ninvitante";
+notes["1H-3N"] = "Risposta a 1♥\n\nho 12-15h, bilanciata\nnessun fit nei nobili";
+notes["1H-4H"] = "Risposta a 1♥\n\nho 4+♥ con singolo o chicane\noppure ho 5+♥\nmax 11h (rivalutata con Legge di Rivalutazione)";
+
+// --- Passi ---
+notes["1H-P"] = "Passo a 1♥\n\nho 0-4h senza asso";
+
+// Nota di default per le sequenze non ancora codificate
+const defaultNote = key => `Sequenza ${key}\n\nnessuna nota ancora inserita`;
+
+function token(i) {
+  return i === PASS ? "P" : (Math.floor(i / 5) + 1) + TOKENS[i % 5];
+}
+
+function seqKey(indices) {
+  const t = indices.map(token);
+  while (t.length > 1 && t[0] === "P") t.shift();
+  return t.join("-");
+}
+
+// Nota della sequenza data (null se non codificata)
+function lookup(indices) {
+  return notes[seqKey(indices)] || null;
+}
 
 const suits = [
   {name:"♣", color:"black"},
@@ -261,49 +252,19 @@ function render() {
   }
 }
 
-function getNoteAtPosition(pos) {
-  const bidIndex = history[pos];
-  if (bidIndex === PASS) {
-    const realPrev = history.slice(0, pos).filter(i => i !== PASS);
-    const opening = realPrev.length > 0 ? realPrev[0] : -1;
-    return passNotes[opening] || passNotes[-1] || "";
-  }
-  const realPrev = history.slice(0, pos).filter(i => i !== PASS);
-  if (realPrev.length === 0) return bidNotes[bidIndex] || "";
-  if (realPrev.length === 1) {
-    const notes = responseNotes[realPrev[0]];
-    return (notes && notes[bidIndex]) || "";
-  }
-  return "";
-}
-
-function getNote(bidIndex) {
-  if (bidIndex === PASS) {
-    const realBids = history.filter(i => i !== PASS);
-    const opening = realBids.length > 0 ? realBids[0] : -1;
-    return passNotes[opening] || passNotes[-1] || "";
-  }
-  if (history.length === 0) {
-    return bidNotes[bidIndex] || "";
-  }
-  if (history.length === 1) {
-    const opening = history[0];
-    const notes = responseNotes[opening];
-    if (notes) return notes[bidIndex] || "";
-  }
-  return "";
-}
-
 function selectBid(index) {
   selected = index;
   const label = index === PASS ? "Passo" : "Offerta " + bids[index].label;
   document.getElementById("selected").textContent = label;
-  document.getElementById("noteText").textContent = getNote(index);
+  const seq = [...history, index];
+  document.getElementById("noteText").textContent =
+    lookup(seq) || defaultNote(seqKey(seq));
 
+  // Note delle offerte precedenti, dalla più recente alla prima
   const historyEl = document.getElementById("historyNotes");
   historyEl.innerHTML = "";
   for (let i = history.length - 1; i >= 0; i--) {
-    const note = getNoteAtPosition(i);
+    const note = lookup(history.slice(0, i + 1));
     if (!note) continue;
     const bidLabel = history[i] === PASS ? "Passo" : bids[history[i]].label;
     const div = document.createElement("div");
