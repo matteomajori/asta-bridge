@@ -6,7 +6,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#17251f">
-<title>Sistema Quinta nobile</title>
+<title>Sistema Quinta Nobile</title>
 <style>
 body {
   font-family: Arial, sans-serif;
@@ -138,7 +138,7 @@ button:disabled {
 </head>
 <body>
 
-<h1>🎄 Sistema Quinta nobile 🎄</h1>
+<h1>🎄 Sistema Quinta Nobile 🎄</h1>
 
 <div id="current">Nessuna licita effettuata</div>
 
@@ -368,7 +368,7 @@ function render() {
 
 function selectBid(index) {
   selected = index;
-  const label = index === PASS ? "Passo" : "licita " + bids[index].label;
+  const label = index === PASS ? "Passo" : "Licita " + bids[index].label;
   document.getElementById("selected").innerHTML = suitize(label);
   const seq = [...history, index];
   document.getElementById("noteText").innerHTML =
