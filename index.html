@@ -122,11 +122,23 @@ button:disabled {
   color: white;
   font-size: 15px;
 }
+@keyframes fall {
+  0%   { transform: translateY(-30px) rotate(0deg); opacity: 0.8; }
+  100% { transform: translateY(105vh) rotate(360deg); opacity: 0; }
+}
+.snowflake {
+  position: fixed;
+  color: #cce8ff;
+  pointer-events: none;
+  animation: fall linear infinite;
+  z-index: 999;
+  user-select: none;
+}
 </style>
 </head>
 <body>
 
-<h1>Sistema Quinta nobile</h1>
+<h1>🎄 Sistema Quinta nobile 🎄</h1>
 
 <div id="current">Nessuna licita effettuata</div>
 
@@ -409,6 +421,19 @@ function resetAuction() {
 }
 
 render();
+
+(function() {
+  for (let i = 0; i < 14; i++) {
+    const sf = document.createElement('div');
+    sf.className = 'snowflake';
+    sf.textContent = '❄';
+    sf.style.left = (Math.random() * 100) + 'vw';
+    sf.style.fontSize = (11 + Math.random() * 14) + 'px';
+    sf.style.animationDuration = (5 + Math.random() * 7) + 's';
+    sf.style.animationDelay = (Math.random() * 10) + 's';
+    document.body.appendChild(sf);
+  }
+})();
 </script>
 
 </body>
