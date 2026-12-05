@@ -6,7 +6,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#17251f">
-<title>Asta Bridge</title>
+<title>Sistema Quinta nobile</title>
 <style>
 body {
   font-family: Arial, sans-serif;
@@ -126,9 +126,9 @@ button:disabled {
 </head>
 <body>
 
-<h1>Asta Bridge</h1>
+<h1>Sistema Quinta nobile</h1>
 
-<div id="current">Nessuna offerta effettuata</div>
+<div id="current">Nessuna licita effettuata</div>
 
 <div class="grid" id="grid"></div>
 <div class="bottom-row" id="bottomRow">
@@ -154,7 +154,7 @@ const TOKENS = ["F", "Q", "C", "P", "N"]; // Fiori, Quadri, Cuori, Picche, No Tr
 
 // Chiave testuale di una sequenza: "1C", "1C-1P", "1C-P-2C"...
 // Convenzione: livello + seme (F Q C P N), P = passo, separati da "-".
-// I passi iniziali (prima della prima offerta) vengono ignorati.
+// I passi iniziali (prima della prima licita) vengono ignorati.
 const notes = {};
 
 const barrage = (n, s, extra = "") =>
@@ -344,7 +344,7 @@ function render() {
 
   const current = document.getElementById("current");
   if (history.length === 0) {
-    current.innerHTML = "Nessuna offerta effettuata";
+    current.innerHTML = "Nessuna licita effettuata";
   } else {
     current.innerHTML = history.map(i =>
       i === PASS
@@ -356,13 +356,13 @@ function render() {
 
 function selectBid(index) {
   selected = index;
-  const label = index === PASS ? "Passo" : "Offerta " + bids[index].label;
+  const label = index === PASS ? "Passo" : "licita " + bids[index].label;
   document.getElementById("selected").innerHTML = suitize(label);
   const seq = [...history, index];
   document.getElementById("noteText").innerHTML =
     suitize(lookup(seq) || defaultNote(seqKey(seq)));
 
-  // Note delle offerte precedenti, dalla più recente alla prima
+  // Note delle licite precedenti, dalla più recente alla prima
   const historyEl = document.getElementById("historyNotes");
   historyEl.innerHTML = "";
   for (let i = history.length - 1; i >= 0; i--) {
