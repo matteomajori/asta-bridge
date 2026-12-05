@@ -91,10 +91,16 @@ button:disabled {
   align-items: stretch;
 }
 .pass {
-  grid-column: span 4;
+  grid-column: span 3;
   background: #555;
   color: white;
   align-self: stretch;
+}
+.small-undo {
+  grid-column: span 1;
+  align-self: stretch;
+  background: #b86010;
+  color: white;
 }
 .small-reset {
   grid-column: span 1;
@@ -119,8 +125,9 @@ button:disabled {
 
 <div class="grid" id="grid"></div>
 <div class="bottom-row" id="bottomRow">
+  <button class="small-undo" onclick="undoLast()">←</button>
   <button id="passBtn" class="pass" onclick="selectBid(PASS)">Passo</button>
-  <button class="small-reset" onclick="resetAuction()">Az.</button>
+  <button class="small-reset" onclick="resetAuction()">↺</button>
 </div>
 
 <div id="notes">
@@ -210,6 +217,7 @@ notes["1N-2F"] = "Stayman\n\nho 8+h, 4-5♥ o 4-5♠\ninterrogativa: chiede i co
 notes["1N-2F-2Q"] = "Risposta Stayman\n\nha 3-♥, 3-♠";
 notes["1N-2F-2C"] = "Risposta Stayman\n\nha 4+♥, 4-♠";
 notes["1N-2F-2P"] = "Risposta Stayman\n\nha 4+♠, 3-♥";
+notes["1N-2F-2N"] = "Risposta Stayman\n\nha 4♥, 4♠";
 
 // --- Passi ---
 notes["P"] = "Passo (apertura)\n\nho 0-11h";
@@ -327,6 +335,13 @@ function confirmBid() {
   history.push(selected);
   localStorage.setItem("bidHistory", JSON.stringify(history));
   cancel();
+  render();
+}
+
+function undoLast() {
+  if (history.length === 0) return;
+  history.pop();
+  localStorage.setItem("bidHistory", JSON.stringify(history));
   render();
 }
 
