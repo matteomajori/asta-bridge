@@ -136,10 +136,10 @@ button:disabled {
 
 <script>
 const PASS = 35;
-const TOKENS = ["C", "D", "H", "S", "N"];
+const TOKENS = ["F", "Q", "C", "P", "N"]; // Fiori, Quadri, Cuori, Picche, No Trump
 
-// Chiave testuale di una sequenza: "1H", "1H-1S", "1H-P-2H"...
-// Convenzione: livello + seme (C D H S N), P = passo, separati da "-".
+// Chiave testuale di una sequenza: "1C", "1C-1P", "1C-P-2C"...
+// Convenzione: livello + seme (F Q C P N), P = passo, separati da "-".
 // I passi iniziali (prima della prima offerta) vengono ignorati.
 const notes = {};
 
@@ -147,67 +147,73 @@ const barrage = (n, s, extra = "") =>
   `Apertura ${n}${s} (barrage${extra})\n\nha 7+${s}, 2 onori (o un onore + J10)\npoco altro a lato\n\nda solo fa 3 prese in meno di quelle dichiarate\nil rispondente decide - non riaprirà`;
 
 // --- Aperture ---
-notes["1C"] = "Apertura 1♣\n\nBilanciata (12-14h o 18-20h):\n ha 4-♠, 4-♥, 3-♦ \n e 3+♣ oppure la 4♠4♥3♦2♣\n\nSbilanciata (12-20h):\n ha ♣ seme più lungo\n oppure la 4♠4♥1♦4♣";
-notes["1D"] = "Apertura 1♦\n\nha 12-20h (non 15-17h bilanciata)\nha 4+♦, 4-♥, 4-♠";
-notes["1H"] = "Apertura 1♥\n\nha 12-20h (non 15-17h bilanciata)\nha 5+♥, 4-♠";
-notes["1S"] = "Apertura 1♠\n\nha 12-20h (non 15-17h bilanciata)\nha 5+♠, 5-♥";
+notes["1F"] = "Apertura 1♣\n\nBilanciata (12-14h o 18-20h):\n ha 4-♠, 4-♥, 3-♦ \n e 3+♣ oppure la 4♠4♥3♦2♣\n\nSbilanciata (12-20h):\n ha ♣ seme più lungo\n oppure la 4♠4♥1♦4♣";
+notes["1Q"] = "Apertura 1♦\n\nha 12-20h (non 15-17h bilanciata)\nha 4+♦, 4-♥, 4-♠";
+notes["1C"] = "Apertura 1♥\n\nha 12-20h (non 15-17h bilanciata)\nha 5+♥, 4-♠";
+notes["1P"] = "Apertura 1♠\n\nha 12-20h (non 15-17h bilanciata)\nha 5+♠, 5-♥";
 notes["1N"] = "Apertura 1NT\n\nha 15-17h, bilanciata";
 
-notes["2C"] = "Apertura 2♣\n\nha 21+h\nambigua: può essere bilanciata fortissima (24+h)\noppure sbilanciata con 6+♣ (o 5♣ + 4 in altro colore)\n\nIl giro dopo chiarisce:\n  replica 2NT → bilanciata (24+h)\n  replica a colore → conferma le ♣\n\nIl rispondente non può passare";
-notes["2D"] = "Apertura 2♦\n\nha 21+h, sbilanciata\nha 6+♦ (o 5♦ con un altro colore 4+)\n\nIl rispondente non può passare";
-notes["2H"] = "Apertura 2♥\n\nha 21+h, sbilanciata\nha 6+♥ (o 5♥ con un altro colore 4+)\n\nIl rispondente non può passare";
-notes["2S"] = "Apertura 2♠\n\nha 21+h, sbilanciata\nha 6+♠ (o 5♠ con un altro colore 4+)\n\nIl rispondente non può passare";
+notes["2F"] = "Apertura 2♣\n\nha 21+h\nambigua: può essere bilanciata fortissima (24+h)\noppure sbilanciata con 6+♣ (o 5♣ + 4 in altro colore)\n\nIl giro dopo chiarisce:\n  replica 2NT → bilanciata (24+h)\n  replica a colore → conferma le ♣\n\nIl rispondente non può passare";
+notes["2Q"] = "Apertura 2♦\n\nha 21+h, sbilanciata\nha 6+♦ (o 5♦ con un altro colore 4+)\n\nIl rispondente non può passare";
+notes["2C"] = "Apertura 2♥\n\nha 21+h, sbilanciata\nha 6+♥ (o 5♥ con un altro colore 4+)\n\nIl rispondente non può passare";
+notes["2P"] = "Apertura 2♠\n\nha 21+h, sbilanciata\nha 6+♠ (o 5♠ con un altro colore 4+)\n\nIl rispondente non può passare";
 notes["2N"] = "Apertura 2NT\n\nha 21-23h, bilanciata";
 
 // --- Barrage ---
-for (const [t, s] of [["C", "♣"], ["D", "♦"], ["H", "♥"], ["S", "♠"]]) {
+for (const [t, s] of [["F", "♣"], ["Q", "♦"], ["C", "♥"], ["P", "♠"]]) {
   notes["3" + t] = barrage(3, s);
   notes["4" + t] = barrage(4, s);
 }
-notes["5C"] = "Apertura 5♣ (barrage estremo)\n\nha 7+♣, 2 onori (o un onore + J10)\napertura rarissima\n\nda solo fa 3 prese in meno di quelle dichiarate\nil rispondente decide - non riaprirà";
-notes["5D"] = "Apertura 5♦ (barrage estremo)\n\nha 7+♦, 2 onori (o un onore + J10)\napertura rarissima\n\nda solo fa 3 prese in meno di quelle dichiarate\nil rispondente decide - non riaprirà";
+notes["5F"] = "Apertura 5♣ (barrage estremo)\n\nha 7+♣, 2 onori (o un onore + J10)\napertura rarissima\n\nda solo fa 3 prese in meno di quelle dichiarate\nil rispondente decide - non riaprirà";
+notes["5Q"] = "Apertura 5♦ (barrage estremo)\n\nha 7+♦, 2 onori (o un onore + J10)\napertura rarissima\n\nda solo fa 3 prese in meno di quelle dichiarate\nil rispondente decide - non riaprirà";
 
 // --- Aperture FUORI SISTEMA ---
-for (const t of ["C","D","H","S","N"]) {
+for (const t of ["F","Q","C","P","N"]) {
   for (const lvl of [3,4,5,6,7]) {
-    if (lvl === 3 && t !== "N") continue; // 3C/3D/3H/3S sono barrage definiti sopra
-    if (lvl === 4 && t !== "N") continue; // 4C/4D/4H/4S sono barrage definiti sopra
-    if (lvl === 5 && (t === "C" || t === "D")) continue; // 5C/5D definiti sopra
-    const suit = t === "N" ? "NT" : t;
+    if (lvl === 3 && t !== "N") continue; // 3F/3Q/3C/3P sono barrage definiti sopra
+    if (lvl === 4 && t !== "N") continue; // 4F/4Q/4C/4P sono barrage definiti sopra
+    if (lvl === 5 && (t === "F" || t === "Q")) continue; // 5F/5Q definiti sopra
     notes[lvl + t] = "Apertura fuori sistema";
   }
 }
 
 // --- Risposte a 1♦ ---
-notes["1D-1H"] = "Risposta a 1♦\n\nho 4+♥, 5+h\n1-su-1: forzante";
-notes["1D-1S"] = "Risposta a 1♦\n\nho 4+♠, 5+h\n1-su-1: forzante";
-notes["1D-1N"] = "Risposta a 1♦\n\nho 5-10h\nnessun 4+♥, nessun 4+♠\nnon forzante";
-notes["1D-2C"] = "Risposta a 1♦\n\nho 12+h, 4+♣\n2-su-1: Forzante Manche";
+notes["1Q-1C"] = "Risposta a 1♦\n\nho 4+♥, 5+h\n1-su-1: forzante";
+notes["1Q-1P"] = "Risposta a 1♦\n\nho 4+♠, 5+h\n1-su-1: forzante";
+notes["1Q-1N"] = "Risposta a 1♦\n\nho 5-10h\nnessun 4+♥, nessun 4+♠\nnon forzante";
+notes["1Q-2F"] = "Risposta a 1♦\n\nho 12+h, 4+♣\n2-su-1: Forzante Manche";
 
 // --- Risposte a 1♥ ---
-notes["1H-1S"] = "Risposta a 1♥\n\nho 4+♠, 5+h\n1-su-1: forzante";
-notes["1H-1N"] = "Risposta a 1♥\n\nho 5-10h\nnessun fit a ♥ (meno di 3♥), nessun 4+♠";
-notes["1H-2C"] = "Risposta a 1♥\n\nho 12+h, 4+♣\n2-su-1: Forzante Manche";
-notes["1H-2D"] = "Risposta a 1♥\n\nho 12+h, 4+♦\n2-su-1: Forzante Manche";
-notes["1H-2H"] = "Risposta a 1♥\n\nho 5-9h, 3+♥ (fit)\nlimitativa";
-notes["1H-2N"] = "Risposta a 1♥\n\nho 11h, bilanciata\nnessun fit nei nobili\ninvitante";
-notes["1H-3H"] = "Risposta a 1♥\n\nho 10-11h, 3+♥ (fit)\ninvitante";
-notes["1H-3N"] = "Risposta a 1♥\n\nho 12-15h, bilanciata\nnessun fit nei nobili";
-notes["1H-4H"] = "Risposta a 1♥\n\nho 4+♥ con singolo o chicane\noppure ho 5+♥\nmax 11h (rivalutata con Legge di Rivalutazione)";
+notes["1C-1P"] = "Risposta a 1♥\n\nho 4+♠, 5+h\n1-su-1: forzante";
+notes["1C-1N"] = "Risposta a 1♥\n\nho 5-10h\nnessun fit a ♥ (meno di 3♥), nessun 4+♠";
+notes["1C-2F"] = "Risposta a 1♥\n\nho 12+h, 4+♣\n2-su-1: Forzante Manche";
+notes["1C-2Q"] = "Risposta a 1♥\n\nho 12+h, 4+♦\n2-su-1: Forzante Manche";
+notes["1C-2C"] = "Risposta a 1♥\n\nho 5-9h, 3+♥ (fit)\nlimitativa";
+notes["1C-2N"] = "Risposta a 1♥\n\nho 11h, bilanciata\nnessun fit nei nobili\ninvitante";
+notes["1C-3C"] = "Risposta a 1♥\n\nho 10-11h, 3+♥ (fit)\ninvitante";
+notes["1C-3N"] = "Risposta a 1♥\n\nho 12-15h, bilanciata\nnessun fit nei nobili";
+notes["1C-4C"] = "Risposta a 1♥\n\nho 4+♥ con singolo o chicane\noppure ho 5+♥\nmax 11h (rivalutata con Legge di Rivalutazione)";
 
 // --- Risposte facili a 1NT ---
-notes["1N-2D"] = "Risposta a 1NT\n\nho 5+♦, 0-8h (non abbiamo 24h in linea)\nmano povera: a senza sarebbe inutilizzabile\nconclusiva: l'apertore passa";
-notes["1N-2H"] = "Risposta a 1NT\n\nho 5+♥, 0-8h (non abbiamo 24h in linea)\nmano povera: a senza sarebbe inutilizzabile\nconclusiva: l'apertore passa";
-notes["1N-2S"] = "Risposta a 1NT\n\nho 5+♠, 0-8h (non abbiamo 24h in linea)\nmano povera: a senza sarebbe inutilizzabile\nconclusiva: l'apertore passa";
+notes["1N-2Q"] = "Risposta a 1NT\n\nho 5+♦, 0-8h (non abbiamo 24h in linea)\nmano povera: a senza sarebbe inutilizzabile\nconclusiva: l'apertore passa";
+notes["1N-2C"] = "Risposta a 1NT\n\nho 5+♥, 0-8h (non abbiamo 24h in linea)\nmano povera: a senza sarebbe inutilizzabile\nconclusiva: l'apertore passa";
+notes["1N-2P"] = "Risposta a 1NT\n\nho 5+♠, 0-8h (non abbiamo 24h in linea)\nmano povera: a senza sarebbe inutilizzabile\nconclusiva: l'apertore passa";
 notes["1N-2N"] = "Risposta a 1NT\n\nho 7-8h, bilanciata\nnessun fit nobile\ninvitante: rialza a 3NT con 17h, altrimenti passa";
-notes["1N-3H"] = "Risposta a 1NT\n\nho 6+♥ (fit sicuro), 7-8h\nincertezza sui punti\ninvitante: rialza a 4♥ con 17h, altrimenti passa";
-notes["1N-3S"] = "Risposta a 1NT\n\nho 6+♠ (fit sicuro), 7-8h\nincertezza sui punti\ninvitante: rialza a 4♠ con 17h, altrimenti passa";
+notes["1N-3C"] = "Risposta a 1NT\n\nho 6+♥ (fit sicuro), 7-8h\nincertezza sui punti\ninvitante: rialza a 4♥ con 17h, altrimenti passa";
+notes["1N-3P"] = "Risposta a 1NT\n\nho 6+♠ (fit sicuro), 7-8h\nincertezza sui punti\ninvitante: rialza a 4♠ con 17h, altrimenti passa";
 notes["1N-3N"] = "Risposta a 1NT\n\nabbiamo almeno 24h in linea\nnessun fit nobile (un fit maggiore è improbabile)\nconclusiva: l'apertore passa";
-notes["1N-4H"] = "Risposta a 1NT\n\nho 6+♥ (fit sicuro), abbiamo almeno 24h in linea\nmanche a colore preferita a 3NT\nconclusiva: l'apertore passa";
-notes["1N-4S"] = "Risposta a 1NT\n\nho 6+♠ (fit sicuro), abbiamo almeno 24h in linea\nmanche a colore preferita a 3NT\nconclusiva: l'apertore passa";
+notes["1N-4C"] = "Risposta a 1NT\n\nho 6+♥ (fit sicuro), abbiamo almeno 24h in linea\nmanche a colore preferita a 3NT\nconclusiva: l'apertore passa";
+notes["1N-4P"] = "Risposta a 1NT\n\nho 6+♠ (fit sicuro), abbiamo almeno 24h in linea\nmanche a colore preferita a 3NT\nconclusiva: l'apertore passa";
+
+// --- Stayman ---
+notes["1N-2F"] = "Stayman\n\nho 8+h, 4-5♥ o 4-5♠\ninterrogativa: chiede i colori nobili quarti dell'apertore";
+notes["1N-2F-2Q"] = "Risposta Stayman\n\nha 3-♥, 3-♠";
+notes["1N-2F-2C"] = "Risposta Stayman\n\nha 4+♥, 4-♠";
+notes["1N-2F-2P"] = "Risposta Stayman\n\nha 4+♠, 3-♥";
 
 // --- Passi ---
-notes["1H-P"] = "Passo a 1♥\n\nho 0-4h senza asso";
+notes["P"] = "Passo (apertura)\n\nho 0-11h";
+notes["1C-P"] = "Passo a 1♥\n\nho 0-4h senza asso";
 
 // Colora i semi nel testo: ♥ ♦ rossi, ♠ ♣ chiari (sfondo scuro)
 function suitize(text) {
